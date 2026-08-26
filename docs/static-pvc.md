@@ -6,6 +6,9 @@ This document outlines how to create static PV and static PVC from existing SPDK
 
 ### NVMe over Fabrics Target
 
+Set `targetAddr` to a bare IP address without brackets or a port. For example,
+use `2001:db8::10` for an IPv6 NVMe-oF target.
+
 Refer to the following [SPDK documents](https://spdk.io/doc/nvmf.html) to create and publish SPDK logical volume manually.
 
 To create the static PV you need to know the `model`, `nqn`, `lvol`, `targetAddr`,

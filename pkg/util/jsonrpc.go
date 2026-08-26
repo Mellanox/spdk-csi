@@ -140,9 +140,9 @@ func NewSpdkNode(rpcURL, rpcUser, rpcPass, targetType, targetAddr string) (SpdkN
 
 	switch strings.ToLower(targetType) {
 	case "nvme-rdma":
-		return newNVMf(&client, "RDMA", targetAddr), nil
+		return newNVMf(&client, "RDMA", targetAddr, targetAddrFamily(targetAddr)), nil
 	case "nvme-tcp":
-		return newNVMf(&client, "TCP", targetAddr), nil
+		return newNVMf(&client, "TCP", targetAddr, targetAddrFamily(targetAddr)), nil
 	case "iscsi":
 		return newISCSI(&client, targetAddr), nil
 	default:
