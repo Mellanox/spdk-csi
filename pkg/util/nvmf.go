@@ -30,15 +30,17 @@ type nodeNVMf struct {
 
 	targetType   string // RDMA, TCP
 	targetAddr   string
+	addrFamily   string
 	targetPort   string
 	transCreated int32
 }
 
-func newNVMf(client *rpcClient, targetType, targetAddr string) *nodeNVMf {
+func newNVMf(client *rpcClient, targetType, targetAddr, addrFamily string) *nodeNVMf {
 	return &nodeNVMf{
 		client:     client,
 		targetType: targetType,
 		targetAddr: targetAddr,
+		addrFamily: addrFamily,
 		targetPort: cfgNVMfSvcPort,
 	}
 }
@@ -221,7 +223,7 @@ func (node *nodeNVMf) isVolumePublished(lvolID string) (bool, error) {
 		if result[i].Address.TrType == node.targetType &&
 			result[i].Address.TrAddr == node.targetAddr &&
 			result[i].Address.TrSvcID == node.targetPort &&
-			result[i].Address.AdrFam == cfgAddrFamily {
+			result[i].Address.AdrFam == node.addrFamily {
 			return true, nil
 		}
 	}
@@ -343,7 +345,7 @@ func (node *nodeNVMf) subsystemAddListener(lvolID string) error {
 			TrType:  node.targetType,
 			TrAddr:  node.targetAddr,
 			TrSvcID: node.targetPort,
-			AdrFam:  cfgAddrFamily,
+			AdrFam:  node.addrFamily,
 		},
 	}
 

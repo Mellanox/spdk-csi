@@ -26,7 +26,6 @@ const (
 	cfgNVMfSvcPort       = "4420"
 	cfgISCSISvcPort      = "3260"
 	cfgAllowAnyHost      = true
-	cfgAddrFamily        = "IPv4" // IPv4, IPv6, IB, FC
 )
 
 // Config stores parsed command line parameters

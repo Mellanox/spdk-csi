@@ -41,6 +41,56 @@ func TestNVMeTCP(t *testing.T) {
 	testNVMeoF("nvme-tcp", t)
 }
 
+func TestNVMfAddressFamily(t *testing.T) {
+	tests := []struct {
+		name       string
+		targetType string
+		address    string
+		wantFamily string
+	}{
+		{
+			name:       "IPv4 TCP",
+			targetType: "nvme-tcp",
+			address:    "192.0.2.10",
+			wantFamily: addrFamilyIPv4,
+		},
+		{
+			name:       "IPv6 TCP",
+			targetType: "nvme-tcp",
+			address:    "2001:db8::10",
+			wantFamily: addrFamilyIPv6,
+		},
+		{
+			name:       "IPv6 RDMA",
+			targetType: "nvme-rdma",
+			address:    "2001:db8::10",
+			wantFamily: addrFamilyIPv6,
+		},
+		{
+			name:       "hostname fallback",
+			targetType: "nvme-rdma",
+			address:    "storage.example.com",
+			wantFamily: addrFamilyIPv4,
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			nodeIx, err := NewSpdkNode(rpcURL, rpcUser, rpcPass, test.targetType, test.address)
+			if err != nil {
+				t.Fatalf("NewSpdkNode: %s", err)
+			}
+			node, ok := nodeIx.(*nodeNVMf)
+			if !ok {
+				t.Fatal("cannot cast to nodeNVMf")
+			}
+			if node.addrFamily != test.wantFamily {
+				t.Fatalf("addrFamily = %q, want %q", node.addrFamily, test.wantFamily)
+			}
+		})
+	}
+}
+
 //nolint:cyclop // testNVMeoF exceeds cyclomatic complexity of 10
 func testNVMeoF(trType string, t *testing.T) {
 	nodeIx, err := NewSpdkNode(rpcURL, rpcUser, rpcPass, trType, trAddr)

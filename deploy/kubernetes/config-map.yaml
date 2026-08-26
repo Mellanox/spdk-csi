@@ -7,9 +7,9 @@ kind: ConfigMap
 metadata:
   name: spdkcsi-cm
 data:
-  # rpcURL: spdk json rpc target
+  # rpcURL: spdk json rpc target; bracket an IPv6 address, for example http://[2001:db8::10]:9009
   # targetType: nvme-rdma, nvme-tcp, iscsi
-  # targetAddr: target service IP
+  # targetAddr: target service IP; use a bare IPv6 address only with nvme-rdma or nvme-tcp
   config.json: |-
     {
       "nodes": [
